@@ -19,7 +19,8 @@ defmodule LogOut.Adapters.Telegram do
       # or just use standard parsing. Telegram limits to 4096.
       safe_msg = String.slice(msg, 0..3900)
 
-      text = "#{level_emoji} *[#{project_name}] #{String.upcase(to_string(log_event.level))}*\n```\n#{safe_msg}\n```"
+      text =
+        "#{level_emoji} *[#{project_name}] #{String.upcase(to_string(log_event.level))}*\n```\n#{safe_msg}\n```"
 
       form_data =
         [
