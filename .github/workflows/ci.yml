@@ -11,11 +11,13 @@ jobs:
     strategy:
       matrix:
         include:
-          # Oldest supported (mix.exs: elixir ~> 1.18) and current.
+          # Oldest supported (mix.exs: elixir ~> 1.18) and the version the
+          # repo is developed and formatted on.
           - elixir: "1.18"
             otp: "27"
-          - elixir: "1.19"
-            otp: "28"
+          - elixir: "1.20"
+            otp: "29"
+            lint: true
     env:
       MIX_ENV: test
     steps:
@@ -36,6 +38,10 @@ jobs:
           restore-keys: ${{ runner.os }}-otp${{ steps.beam.outputs.otp-version }}-elixir${{ steps.beam.outputs.elixir-version }}-mix-
 
       - run: mix deps.get
-      - run: mix format --check-formatted
-      - run: mix compile --warnings-as-errors
+      # The formatter's output differs between Elixir versions, so only check
+      # formatting on the version the code is formatted with.
+      - if: matrix.lint
+        run: mix format --check-formatted
+      - if: matrix.lint
+        run: mix compile --warnings-as-errors
       - run: mix test
