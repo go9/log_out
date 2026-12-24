@@ -87,6 +87,7 @@ defmodule LogOut do
   defp forward?(level, %{level: configured}), do: meets_level?(level, configured)
 
   defp meets_level?(_event_level, nil), do: true
+
   defp meets_level?(event_level, configured_level) do
     Logger.compare_levels(event_level, normalize_level(configured_level)) != :lt
   end

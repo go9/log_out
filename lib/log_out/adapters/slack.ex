@@ -16,7 +16,8 @@ defmodule LogOut.Adapters.Slack do
 
       # Slack standard incoming webhook formatting
       payload = %{
-        text: "#{level_emoji} *[#{project_name}] #{String.upcase(to_string(log_event.level))}*\n`#{module_name}`\n```\n#{msg}\n```"
+        text:
+          "#{level_emoji} *[#{project_name}] #{String.upcase(to_string(log_event.level))}*\n`#{module_name}`\n```\n#{msg}\n```"
       }
 
       Req.post(url, json: payload)

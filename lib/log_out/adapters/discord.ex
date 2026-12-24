@@ -19,7 +19,8 @@ defmodule LogOut.Adapters.Discord do
       truncated_msg = String.slice(msg, 0..1800)
 
       payload = %{
-        content: "#{level_emoji} **[#{project_name}] #{String.upcase(to_string(log_event.level))}**\n`#{module_name}`\n```elixir\n#{truncated_msg}\n```"
+        content:
+          "#{level_emoji} **[#{project_name}] #{String.upcase(to_string(log_event.level))}**\n`#{module_name}`\n```elixir\n#{truncated_msg}\n```"
       }
 
       Req.post(url, json: payload)
