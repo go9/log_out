@@ -2,6 +2,8 @@
 
 [![Hex.pm VERSION](https://img.shields.io/hexpm/v/log_out.svg)](https://hex.pm/packages/log_out)
 [![Hex.pm LICENSE](https://img.shields.io/hexpm/l/log_out.svg)](https://hex.pm/packages/log_out)
+[![Hex.pm downloads](https://img.shields.io/hexpm/dt/log_out.svg)](https://hex.pm/packages/log_out)
+[![CI](https://github.com/go9/log_out/actions/workflows/ci.yml/badge.svg)](https://github.com/go9/log_out/actions/workflows/ci.yml)
 
 **LogOut** is a pluggable Elixir Logger backend for routing exceptions and application logs directly to team chat platforms.
 
